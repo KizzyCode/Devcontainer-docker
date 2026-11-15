@@ -37,12 +37,8 @@ COPY --from=codex --chown=0:0 --chmod=u=rwx,g=rx,o=rx /tmp/bin/codex* /usr/bin/
 RUN python3 - <<'PY'
 from build123d import Box, BuildPart
 
-def make_box():
-    with BuildPart() as part:
-        Box(1, 1, 1)
-    return part
-
-make_box()
+with BuildPart() as part:
+    Box(1, 1, 1)
 PY
 
 RUN mkdir .config
