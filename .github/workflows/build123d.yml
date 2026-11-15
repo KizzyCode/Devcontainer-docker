@@ -1,4 +1,4 @@
-name: Create and publish the PythonSCAD Docker image
+name: Create and publish the build123d Docker image
 on:
   push:
   schedule:
@@ -6,8 +6,8 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  CONTEXT: ./pythonscad
-  IMAGE_TAG: kizzycode/devcontainer:pythonscad
+  CONTEXT: ./build123d
+  IMAGE_TAG: kizzycode/devcontainer:build123d
 
 jobs:
   build-and-push-image:
