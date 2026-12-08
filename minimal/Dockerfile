@@ -17,7 +17,7 @@ RUN tar -xvf codex-`uname -m`-unknown-linux-musl.tar.gz
 
 FROM debian:stable-slim
 
-ENV APT_PACKAGES bubblewrap build-essential ca-certificates curl git nano openssh-client
+ENV APT_PACKAGES bubblewrap build-essential ca-certificates curl git nano openssh-client sudo
 ENV DEBIAN_FRONTEND noninteractive
 RUN apt-get update \
     && apt-get upgrade --yes \
@@ -25,7 +25,10 @@ RUN apt-get update \
     && apt-get autoremove --yes \
     && apt-get clean
 
-RUN useradd --shell=/usr/bin/bash --uid=10000 container
+RUN useradd --shell=/usr/bin/bash --uid=10000 container \
+    && echo 'container ALL=(root) NOPASSWD: /usr/bin/apt, /usr/bin/apt-get' > /etc/sudoers.d/container-apt \
+    && chmod 0440 /etc/sudoers.d/container-apt \
+    && visudo --check --file=/etc/sudoers.d/container-apt
 USER container
 WORKDIR /home/container/
 
